@@ -17,8 +17,9 @@ const imagesGlob = import.meta.glob<{ default: ImageMetadata }>(
   '/src/content/blog/**/*.{jpeg,jpg,png,gif,avif,webp}' // add more image formats if needed
 )
 
+/** Render feed HTML with absolute URLs for embedded post images. */
 const renderContent = async (post: CollectionEntry<'blog'>, site: URL) => {
-  // Replace image links with the correct path
+  /** Resolve local image references through Astro before serializing the feed. */
   function remarkReplaceImageLink() {
     /**
      * @param {Root} tree
@@ -53,6 +54,7 @@ const renderContent = async (post: CollectionEntry<'blog'>, site: URL) => {
   return String(file)
 }
 
+/** Publish dated blog entries without emitting image tags for posts lacking a cover. */
 const GET = async (context: AstroGlobal) => {
   const allPostsByDate = sortMDByDate(await getBlogCollection()) as CollectionEntry<'blog'>[]
   const siteUrl = context.site ?? new URL(import.meta.env.SITE)

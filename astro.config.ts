@@ -1,8 +1,8 @@
 import { rehypeHeadingIds } from '@astrojs/markdown-remark'
-import vercel from '@astrojs/vercel'
 import AstroPureIntegration from 'astro-pure'
 import { defineConfig, fontProviders, svgoOptimizer } from 'astro/config'
 import rehypeKatex from 'rehype-katex'
+import remarkGfm from 'remark-gfm'
 import remarkMath from 'remark-math'
 
 // Local integrations
@@ -20,17 +20,13 @@ import {
   transformerNotationHighlight,
   transformerRemoveNotationEscape
 } from './src/plugins/shiki-official/transformers.ts'
-import config from './src/site.config.ts'
+import config, { site } from './src/site.config.ts'
 
 // https://astro.build/config
 export default defineConfig({
   // [Basic]
-  site: 'https://astro-pure.js.org',
-  // Deploy to a sub path
-  // https://astro-pure.js.org/docs/setup/deployment#platform-with-base-path
-  // base: '/astro-pure/',
+  site,
   trailingSlash: 'never',
-  // root: './my-project-directory',
   server: { host: true },
   // https://docs.astro.build/en/guides/prefetch/
   prefetch: {
@@ -38,20 +34,10 @@ export default defineConfig({
     defaultStrategy: 'viewport'
   },
 
-  // [Adapter]
-  // https://docs.astro.build/en/guides/deploy/
-  adapter: vercel({ imageService: true }),
-  output: 'server',
-  // Local (standalone)
-  // adapter: node({ mode: 'standalone' }),
-  // output: 'server',
-
   // [Assets]
   image: {
     responsiveStyles: true,
-    service: { entrypoint: 'astro/assets/services/sharp' },
-    // domains: ['ghchart.rshah.org'],
-    remotePatterns: [{ protocol: 'https' }]
+    service: { entrypoint: 'astro/assets/services/sharp' }
   },
   // Enable font preloading and optimization
   // https://docs.astro.build/en/guides/fonts/
@@ -73,7 +59,7 @@ export default defineConfig({
 
   // [Markdown]
   markdown: {
-    remarkPlugins: [remarkMath],
+    remarkPlugins: [remarkGfm, remarkMath],
     rehypePlugins: [
       [rehypeKatex, {}],
       rehypeHeadingIds,

@@ -5,16 +5,52 @@
       "desc": "Common links included in circle friends",
       "link_list": [
         {
-          "name": "Arthals' ink",
-          "intro": "所见高山远木，阔云流风；所幸岁月盈余，了无拘束",
-          "link": "https://arthals.ink/",
-          "avatar": "https://cdn.arthals.ink/Arthals.png"
+          "name": "动量子",
+          "intro": "Live async; live free; live with reflection.",
+          "link": "https://astro.momentum.moe/",
+          "avatar": "https://avatars.githubusercontent.com/u/42609018?v=4"
         },
         {
-          "name": "CWorld Site",
-          "intro": "求知若愚，虚怀若谷",
-          "link": "https://cworld0.com/",
-          "avatar": "https://gravatar.loli.net/avatar/1ffe42aa45a6b1444a786b1f32dfa8aa?s=200"
+          "name": "Icy Desert",
+          "intro": "",
+          "link": "https://icyds.net/",
+          "avatar": "https://icyds.net/icon.png"
+        },
+        {
+          "name": "Chami",
+          "intro": "Building things that feel right",
+          "link": "https://chami537.github.io/",
+          "avatar": "https://chami537.github.io/images/avatar-520.webp"
+        },
+        {
+          "name": "HighIQ666",
+          "intro": "",
+          "link": "https://highiq666.github.io/",
+          "avatar": "https://avatars.githubusercontent.com/u/221370732?v=4"
+        },
+        {
+          "name": "Cherrling",
+          "intro": "任何足够先进的技术和魔法是不可区分的",
+          "link": "https://cherr.cc/",
+          "avatar": "https://avatars.githubusercontent.com/u/37233261?v=4"
+        },
+        {
+          "name": "Billchenchina",
+          "intro": "",
+          "link": "https://billchen.bid/",
+          "avatar": "https://avatars.githubusercontent.com/u/7758042?v=4"
+        },
+        {
+          "name": "Piggy",
+          "intro": "",
+          "link": "https://piggy.moe/",
+          "avatar": "https://avatars.githubusercontent.com/u/86339734?v=4"
+        },
+        {
+          "name": "BBBNicolas",
+          "intro": "Combats avec tes défenseurs !",
+          "link":"https://dingbangliu.codeberg.page/",
+          "avatar":"https://github.com/vierundsechzig/vierundsechzig/blob/main/avatar.png?raw=true"
         }
       ]
     },
